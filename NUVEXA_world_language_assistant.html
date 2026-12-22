@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071735">
+<title>NUVEXA — Free Tools. No Sign Up.</title>
+<style>
+:root{--navy:#071735;--blue:#087cf0;--cyan:#20c8ff;--ink:#17233b;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Tahoma,sans-serif;background:#f4f8ff;color:var(--ink)}
+header{background:linear-gradient(120deg,#06142f,#0a2d68);color:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-size:27px;font-weight:900;letter-spacing:1px}.brand span{color:var(--cyan)}nav a{color:#e3efff;text-decoration:none;margin:0 9px;font-size:14px}
+.hero{background:radial-gradient(circle at 78% 25%,#1456a5 0,#0b285d 38%,#071735 78%);color:white;text-align:center;padding:48px 18px 42px}
+.hero h1{font-size:clamp(32px,6vw,54px);margin:0 0 12px}.hero h1 span{color:var(--cyan)}.hero p{color:#d8e8ff;font-size:17px;margin:0 0 20px}
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0}.pill{border:1px solid #75baff;border-radius:30px;padding:7px 12px;font-size:12px;color:#eaf5ff}
+.search{width:min(520px,100%);padding:13px 16px;border:1px solid #91b9e9;border-radius:13px;font-size:16px}
+main{max-width:1100px;margin:auto;padding:30px 18px}.heading{font-size:24px;margin:0 0 17px}.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:white;border:1px solid #e1eafa;border-radius:17px;padding:19px;box-shadow:0 8px 24px #0d34700b}.emoji{font-size:32px}.card h3{margin:9px 0 7px}.card p{color:var(--muted);font-size:14px;min-height:34px;line-height:1.5}
+button{border:0;border-radius:10px;background:var(--blue);color:white;padding:11px 15px;font-weight:bold;font-size:14px;cursor:pointer}button.secondary{background:#eaf2ff;color:#124276}button:hover{filter:brightness(1.07)}
+.panel{display:none;margin-top:22px;background:white;border:1px solid #dce8fa;border-radius:17px;padding:20px}.panel.active{display:block}.panel h2{margin-top:0}
+input,select{padding:11px;border:1px solid #cbd8ec;border-radius:10px;font-size:15px;max-width:100%;background:#fff;color:#17233b}
+.field{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:10px 0}.field input,.field select{flex:1;min-width:130px}
+.result{background:#eef6ff;border-radius:12px;padding:13px;margin-top:13px;font-weight:bold;min-height:46px;overflow-wrap:anywhere}
+.calc-display{width:100%;font-size:24px;text-align:right;direction:ltr;margin:5px 0 12px}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:420px}.keys button{padding:14px 4px;font-size:18px;background:#eaf2ff;color:#12315f}.keys button.op{background:#dcecff;color:#075dbb}.keys button.equal{background:var(--blue);color:white}
+.note{font-size:12px;color:#718096;line-height:1.6}.hidden{display:none}footer{text-align:center;padding:28px 15px;color:#66758c;font-size:13px}
+
+.splash{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 45%,#164b91 0,#081b3d 48%,#030b1d 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;transition:opacity .25s ease,visibility .25s ease}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-logo{font-size:clamp(42px,10vw,76px);font-weight:900;letter-spacing:3px;animation:logoReveal 1.4s cubic-bezier(.2,.8,.2,1) both;text-shadow:0 0 22px #20c8ff88}
+.splash-logo span{color:#20c8ff}.splash-mark{font-size:35px;display:inline-block;color:#20c8ff;animation:orbit 2.2s ease-in-out infinite}
+.splash-line{height:3px;width:0;max-width:230px;background:linear-gradient(90deg,#087cf0,#20c8ff);border-radius:8px;animation:lineGrow 1.5s .4s ease forwards}
+.splash-tag{margin-top:18px;color:#c8ddff;font-size:13px;letter-spacing:2px;opacity:0;animation:fadeUp .8s 1s forwards}
+@keyframes logoReveal{from{opacity:0;transform:translateY(22px) scale(.8);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes orbit{50%{transform:rotate(180deg) scale(1.18)}to{transform:rotate(360deg)}}
+@keyframes lineGrow{to{width:230px}}
+@keyframes fadeUp{to{opacity:1}}
+.tools .card{transition:transform .2s ease,box-shadow .2s ease}
+.tools .card:hover{transform:translateY(-4px);box-shadow:0 13px 30px #0d347018}
+.tool-badge{display:inline-block;background:#e8f4ff;color:#0869c9;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:bold}
+
+
+.language-wrap{display:flex;align-items:center;gap:7px;color:#dcecff;font-size:14px}
+.language-wrap select{padding:8px 10px;border:1px solid #4a78b7;background:#102d5c;color:#fff;border-radius:9px}
+.skip-intro{margin-top:24px;background:#ffffff20;border:1px solid #ffffff70;color:white;padding:8px 18px;border-radius:20px}
+.assistant-launch{position:fixed;right:18px;bottom:22px;z-index:500;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#087cf0,#20c8ff);color:white;font-size:30px;font-weight:bold;box-shadow:0 8px 28px #087cf077;cursor:pointer;border:3px solid white}
+.assistant-box{display:none;position:fixed;right:18px;bottom:92px;z-index:501;width:min(340px,calc(100vw - 28px));height:420px;max-height:70vh;background:white;border:1px solid #d7e5f8;border-radius:18px;box-shadow:0 15px 45px #06142f40;overflow:hidden;flex-direction:column}
+.assistant-box.open{display:flex}
+.assistant-head{background:linear-gradient(120deg,#06142f,#0a2d68);color:white;padding:13px 14px;display:flex;justify-content:space-between;align-items:center}
+.assistant-head small{display:block;color:#c9dcf8;margin-top:4px;font-size:11px}
+.assistant-close{background:#ffffff20;padding:3px 10px;font-size:22px}
+.assistant-messages{padding:13px;overflow:auto;display:flex;flex-direction:column;gap:9px;flex:1;background:#f5f8ff}
+.bot-msg,.user-msg{padding:10px 12px;border-radius:13px;max-width:88%;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.bot-msg{background:white;border:1px solid #e0e9f7;align-self:flex-start}
+.user-msg{background:#087cf0;color:white;align-self:flex-end}
+.assistant-form{display:flex;gap:7px;padding:10px;border-top:1px solid #e5edf8}
+.assistant-form input{flex:1;min-width:0}
+@media(max-width:520px){header{padding:13px 4%}.language-wrap{width:100%;justify-content:flex-end}.assistant-launch{right:12px;bottom:16px}}
+</style>
+</head>
+<body>
+<div class="splash" id="splash" aria-label="NUVEXA intro">
+  <div class="splash-mark">✦</div>
+  <div class="splash-logo">NUV<span>EXA</span></div>
+  <div class="splash-line"></div>
+  <div class="splash-tag">FREE TOOLS · NO SIGN UP</div><button class="skip-intro" onclick="closeIntro()">Skip</button>
+</div>
+<header><div class="brand">✦ NUV<span>EXA</span></div><nav><a href="#tools">Tools</a><a href="#about">About</a></nav><label class="language-wrap">🌐 <select id="languageSelect" aria-label="Website language" onchange="changeLanguage()"><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ru">Русский</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="nl">Nederlands</option><option value="ko">한국어</option></select></label></header>
+<section class="hero">
+<h1>Everything Made <span>Easier.</span></h1>
+<p>Useful everyday tools. Simple, fast and free.</p>
+<div class="pills"><span class="pill">100% FREE</span><span class="pill">NO SIGN UP</span><span class="pill">NO LOGIN</span><span class="pill">WORKS OFFLINE</span></div>
+<input id="search" class="search" placeholder="Search a tool..." aria-label="Search a tool">
+</section>
+<main>
+<h2 class="heading" id="tools">Explore our tools</h2>
+<div class="tools" id="toolGrid">
+<article class="card" data-search="calculator math maths"><div class="emoji">🧮</div><h3>Calculator</h3><p>Quick everyday calculations.</p><button onclick="show('calc')">Open tool</button></article>
+<article class="card" data-search="age birthday date"><div class="emoji">🎂</div><h3>Age Calculator</h3><p>Find your age from your date of birth.</p><button onclick="show('age')">Open tool</button></article>
+<article class="card" data-search="grade average school marks"><div class="emoji">🎓</div><h3>Grade Calculator</h3><p>Calculate the average of your grades.</p><button onclick="show('grade')">Open tool</button></article>
+<article class="card" data-search="unit converter length weight temperature"><div class="emoji">📏</div><h3>Unit Converter</h3><p>Convert length, weight and temperature.</p><button onclick="show('units')">Open tool</button></article>
+<article class="card" data-search="world clock time date"><div class="emoji">🌍</div><h3>World Clock</h3><p>See the current time in selected cities.</p><button onclick="show('clock')">Open tool</button></article>
+<article class="card" data-search="currency money exchange"><div class="emoji">💱</div><h3>Currency Converter</h3><p>Offline estimate using rates you enter yourself.</p><button onclick="show('currency')">Open tool</button></article>
+<article class="card" data-search="percentage percent percentage calculator"><div class="emoji">％</div><h3>Percentage Calculator</h3><p>Find a percentage of any number.</p><button onclick="show('percent')">Open tool</button></article>
+<article class="card" data-search="discount sale price"><div class="emoji">🏷️</div><h3>Discount Calculator</h3><p>Calculate sale price and money saved.</p><button onclick="show('discount')">Open tool</button></article>
+<article class="card" data-search="random number picker generator"><div class="emoji">🎲</div><h3>Random Number</h3><p>Pick a random number in your range.</p><button onclick="show('random')">Open tool</button></article>
+<article class="card" data-search="text word character counter"><div class="emoji">📝</div><h3>Text Counter</h3><p>Count words, characters and lines.</p><button onclick="show('textcount')">Open tool</button></article>
+<article class="card" data-search="stopwatch timer"><div class="emoji">⏱️</div><h3>Stopwatch</h3><p>Measure elapsed time on your device.</p><button onclick="show('stopwatch')">Open tool</button></article>
+<article class="card" data-search="date difference days between dates"><div class="emoji">📅</div><h3>Date Difference</h3><p>Count days between two dates.</p><button onclick="show('datediff')">Open tool</button></article>
+<article class="card" data-search="password generator security"><div class="emoji">🔐</div><h3>Password Generator</h3><p>Create a random password locally on your device.</p><button onclick="show('password')">Open tool</button></article>
+<article class="card" data-search="number base binary decimal converter"><div class="emoji">💻</div><h3>Binary Converter</h3><p>Convert decimal numbers to binary and back.</p><button onclick="show('binary')">Open tool</button></article>
+</div>
+
+<section class="panel" id="calc"><h2>🧮 Calculator</h2><input id="display" class="calc-display" value="0" readonly>
+<div class="keys">
+<button onclick="clearCalc()">C</button><button onclick="backspace()">⌫</button><button class="op" onclick="add('/')">÷</button><button class="op" onclick="add('*')">×</button>
+<button onclick="add('7')">7</button><button onclick="add('8')">8</button><button onclick="add('9')">9</button><button class="op" onclick="add('-')">−</button>
+<button onclick="add('4')">4</button><button onclick="add('5')">5</button><button onclick="add('6')">6</button><button class="op" onclick="add('+')">+</button>
+<button onclick="add('1')">1</button><button onclick="add('2')">2</button><button onclick="add('3')">3</button><button class="equal" onclick="calculate()">=</button>
+<button onclick="add('0')" style="grid-column:span 2">0</button><button onclick="add('.')">.</button><button onclick="clearCalc()">AC</button></div></section>
+
+<section class="panel" id="age"><h2>🎂 Age Calculator</h2><div class="field"><label for="birth">Date of birth</label><input id="birth" type="date"></div><button onclick="calcAge()">Calculate age</button><div class="result" id="ageResult">Your age will appear here.</div></section>
+
+<section class="panel" id="grade"><h2>🎓 Grade Calculator</h2><p>Tell us your country and enter each subject with its grade and coefficient.</p><div class="field"><label for="gradeCountry">Country</label><input id="gradeCountry" placeholder="e.g. Tunisia, France, Algeria"></div><p class="note">Add subjects below. If a subject has no coefficient, leave it as 1. Example: Maths — grade 14, coefficient 3.</p><div id="subjectRows"><div class="field subject-row"><input class="subject-name" placeholder="Subject"><input class="subject-grade" type="number" min="0" step="any" placeholder="Grade"><input class="subject-coef" type="number" min="0.01" step="any" value="1" placeholder="Coefficient"></div></div><div class="field"><button class="secondary" onclick="addSubject()">+ Add subject</button><button onclick="calcGrade()">Calculate average</button></div><div class="result" id="gradeResult">Your weighted average will appear here.</div><p class="note">The country name helps identify the grading context, but grading rules differ by school and level. This calculator uses the coefficients you enter; it does not automatically know every country's official system.</p></section>
+
+<section class="panel" id="units"><h2>📏 Unit Converter</h2><div class="field"><input id="unitValue" type="number" placeholder="Enter value" value="1"><select id="unitType"><option value="km-mi">Kilometres → Miles</option><option value="mi-km">Miles → Kilometres</option><option value="kg-lb">Kilograms → Pounds</option><option value="lb-kg">Pounds → Kilograms</option><option value="cm-in">Centimetres → Inches</option><option value="in-cm">Inches → Centimetres</option><option value="c-f">Celsius → Fahrenheit</option><option value="f-c">Fahrenheit → Celsius</option></select></div><button onclick="convertUnit()">Convert</button><div class="result" id="unitResult">Result will appear here.</div></section>
+
+<section class="panel" id="clock"><h2>🌍 World Clock</h2><p class="note">Uses your device clock and works offline. Make sure your device time is correct.</p><div class="field"><select id="city"><option value="Africa/Tunis">Tunis</option><option value="Europe/Paris">Paris</option><option value="Europe/London">London</option><option value="America/New_York">New York</option><option value="Asia/Dubai">Dubai</option><option value="Asia/Tokyo">Tokyo</option></select></div><button onclick="showTime()">Show time</button><div class="result" id="clockResult">Choose a city.</div></section>
+
+<section class="panel" id="currency"><h2>💱 Currency Converter (offline)</h2><p class="note">No internet means live exchange rates are unavailable. Enter the rate you want to use; this tool will calculate locally.</p><div class="field"><input id="money" type="number" placeholder="Amount" value="1"><input id="rate" type="number" placeholder="Rate (e.g. 3.4)" step="any"></div><button onclick="convertMoney()">Calculate</button><div class="result" id="moneyResult">Enter an amount and an exchange rate.</div></section>
+
+<section class="panel" id="percent"><h2>％ Percentage Calculator</h2><div class="field"><input id="percentValue" type="number" placeholder="Number"><input id="percentRate" type="number" placeholder="Percentage (%)"></div><button onclick="calcPercent()">Calculate</button><div class="result" id="percentResult">Result will appear here.</div></section>
+<section class="panel" id="discount"><h2>🏷️ Discount Calculator</h2><div class="field"><input id="discountPrice" type="number" min="0" placeholder="Original price"><input id="discountRate" type="number" min="0" max="100" placeholder="Discount %"></div><button onclick="calcDiscount()">Calculate sale price</button><div class="result" id="discountResult">Result will appear here.</div></section>
+<section class="panel" id="random"><h2>🎲 Random Number Picker</h2><div class="field"><input id="randomMin" type="number" value="1" placeholder="Minimum"><input id="randomMax" type="number" value="100" placeholder="Maximum"></div><button onclick="pickRandom()">Pick a number</button><div class="result" id="randomResult">Your number will appear here.</div></section>
+<section class="panel" id="textcount"><h2>📝 Text Counter</h2><textarea id="textInput" rows="5" style="width:100%;padding:12px;border:1px solid #cbd8ec;border-radius:10px;font:inherit" placeholder="Type or paste your text here..."></textarea><button onclick="countText()" style="margin-top:10px">Count text</button><div class="result" id="textResult">Words: 0 · Characters: 0 · Lines: 0</div></section>
+<section class="panel" id="stopwatch"><h2>⏱️ Stopwatch</h2><div class="result" id="stopwatchDisplay" style="font-size:30px;text-align:center;direction:ltr">00:00:00.0</div><div class="field"><button onclick="startWatch()">Start</button><button class="secondary" onclick="stopWatch()">Pause</button><button class="secondary" onclick="resetWatch()">Reset</button></div></section>
+<section class="panel" id="datediff"><h2>📅 Date Difference</h2><div class="field"><label>Start</label><input type="date" id="dateStart"></div><div class="field"><label>End</label><input type="date" id="dateEnd"></div><button onclick="dateDifference()">Count days</button><div class="result" id="dateResult">Difference will appear here.</div></section>
+<section class="panel" id="password"><h2>🔐 Password Generator</h2><div class="field"><label for="passLength">Length</label><input id="passLength" type="number" min="8" max="40" value="16"></div><button onclick="makePassword()">Generate password</button><div class="result" id="passwordResult">Your password will appear here.</div><p class="note">Generated locally on this device. Keep your password private.</p></section>
+<section class="panel" id="binary"><h2>💻 Binary Converter</h2><div class="field"><input id="binaryInput" type="text" placeholder="Enter a decimal or binary number"><select id="binaryMode"><option value="toBin">Decimal → Binary</option><option value="toDec">Binary → Decimal</option></select></div><button onclick="convertBinary()">Convert</button><div class="result" id="binaryResult">Result will appear here.</div></section>
+
+<p class="note" id="about" style="margin-top:25px">NUVEXA is a free offline demo. It does not create an account, collect personal information or send data anywhere.</p>
+</main>
+<div class="assistant-launch" id="assistantLaunch" onclick="toggleAssistant()" title="NUVEXA Assistant">✦</div>
+<section class="assistant-box" id="assistantBox" aria-label="NUVEXA assistant">
+  <div class="assistant-head"><div><b>✦ NUVEXA Assistant</b><small id="assistantStatus">Here to help with this app</small></div><button class="assistant-close" onclick="toggleAssistant()">×</button></div>
+  <div class="assistant-messages" id="assistantMessages"><div class="bot-msg">Hello! Your name?</div></div>
+  <form class="assistant-form" onsubmit="sendAssistant(event)"><input id="assistantInput" placeholder="Type your name..." autocomplete="off"><button type="submit">Send</button></form>
+</section>
+<footer>© 2026 NUVEXA · Free tools, no sign up.</footer>
+<script>
+let expr='';const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');$(id).scrollIntoView({behavior:'smooth',block:'start'});}
+function add(v){if(expr.length<45){expr+=v;$('display').value=expr;}}
+function clearCalc(){expr='';$('display').value='0';}
+function backspace(){expr=expr.slice(0,-1);$('display').value=expr||'0';}
+function calculate(){try{if(!/^[0-9+*/(). -]+$/.test(expr))throw 0;let n=Function('"use strict";return ('+expr+')')();if(!Number.isFinite(n))throw 0;expr=String(Math.round((n+Number.EPSILON)*1e10)/1e10);$('display').value=expr;}catch(e){$('display').value='Error';expr='';}}
+function calcAge(){let s=$('birth').value;if(!s){$('ageResult').textContent='Please choose your birth date.';return;}let b=new Date(s+'T00:00:00'),t=new Date();if(b>t){$('ageResult').textContent='Birth date cannot be in the future.';return;}let y=t.getFullYear()-b.getFullYear(),m=t.getMonth()-b.getMonth(),d=t.getDate()-b.getDate();if(d<0){m--;d+=new Date(t.getFullYear(),t.getMonth(),0).getDate();}if(m<0){y--;m+=12;}$('ageResult').textContent=y+' years, '+m+' months and '+d+' days.';}
+function addSubject(){let row=document.createElement('div');row.className='field subject-row';row.innerHTML='<input class="subject-name" placeholder="Subject"><input class="subject-grade" type="number" min="0" step="any" placeholder="Grade"><input class="subject-coef" type="number" min="0.01" step="any" value="1" placeholder="Coefficient">';$('subjectRows').appendChild(row);}
+function calcGrade(){let rows=[...document.querySelectorAll('.subject-row')],total=0,coefs=0;for(let row of rows){let g=row.querySelector('.subject-grade').value,c=row.querySelector('.subject-coef').value;if(g==='' )continue;g=Number(g);c=Number(c);if(!Number.isFinite(g)||!Number.isFinite(c)||g<0||c<=0){$('gradeResult').textContent='Check that every grade is valid and every coefficient is greater than zero.';return;}total+=g*c;coefs+=c;}if(!coefs){$('gradeResult').textContent='Enter at least one subject and grade.';return;}let country=$('gradeCountry').value.trim();$('gradeResult').textContent=(country?'Country: '+country+' · ':'')+'Weighted average: '+(total/coefs).toFixed(2)+' (total grade × coefficient ÷ total coefficients).';}
+function convertUnit(){let v=Number($('unitValue').value),type=$('unitType').value;if(!Number.isFinite(v)){$('unitResult').textContent='Enter a valid number.';return;}let f={'km-mi':v=>v*.621371,'mi-km':v=>v/0.621371,'kg-lb':v=>v*2.20462,'lb-kg':v=>v/2.20462,'cm-in':v=>v/2.54,'in-cm':v=>v*2.54,'c-f':v=>v*9/5+32,'f-c':v=>(v-32)*5/9};$('unitResult').textContent=f[type](v).toFixed(4).replace(/\.?0+$/,'')+' (converted value)';}
+function showTime(){let z=$('city').value;try{$('clockResult').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:z,dateStyle:'full',timeStyle:'medium'}).format(new Date());}catch(e){$('clockResult').textContent='Could not read device time.';}}
+function convertMoney(){let a=Number($('money').value),r=Number($('rate').value);if(!Number.isFinite(a)||!Number.isFinite(r)||r<=0){$('moneyResult').textContent='Enter a valid amount and a rate greater than zero.';return;}$('moneyResult').textContent='Estimated result: '+(a*r).toFixed(2)+' (amount × rate).';}
+$('search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.style.display=(c.innerText+' '+c.dataset.search).toLowerCase().includes(q)?'':'none');});
+
+// Intro is always dismissed after 900ms; the Skip button works immediately.
+function closeIntro(){const s=$('splash');if(s){s.classList.add('hide');setTimeout(()=>s.remove(),320);}}
+window.addEventListener('load',()=>setTimeout(closeIntro,900));
+setTimeout(closeIntro,1400);
+
+const languageCopy={
+en:{tools:'Explore our tools',search:'Search a tool...',open:'Open tool',about:'NUVEXA is a free offline demo.'},
+ar:{tools:'اكتشف أدواتنا',search:'ابحث عن أداة...',open:'افتح الأداة',about:'NUVEXA نسخة مجانية تعمل دون إنترنت.'},
+fr:{tools:'Explorez nos outils',search:'Rechercher un outil...',open:'Ouvrir',about:'NUVEXA est une démo gratuite hors ligne.'},
+es:{tools:'Explora nuestras herramientas',search:'Buscar una herramienta...',open:'Abrir herramienta',about:'NUVEXA es una demo gratuita sin conexión.'},
+de:{tools:'Unsere Tools entdecken',search:'Tool suchen...',open:'Tool öffnen',about:'NUVEXA ist eine kostenlose Offline-Demo.'},
+it:{tools:'Esplora i nostri strumenti',search:'Cerca uno strumento...',open:'Apri strumento',about:'NUVEXA è una demo gratuita offline.'},
+pt:{tools:'Explore nossas ferramentas',search:'Pesquisar ferramenta...',open:'Abrir ferramenta',about:'NUVEXA é uma demonstração gratuita offline.'},
+tr:{tools:'Araçlarımızı keşfet',search:'Araç ara...',open:'Aracı aç',about:'NUVEXA ücretsiz çevrimdışı bir demodur.'},
+zh:{tools:'探索我们的工具',search:'搜索工具...',open:'打开工具',about:'NUVEXA 是免费的离线演示。'},
+ja:{tools:'ツールを探す',search:'ツールを検索...',open:'ツールを開く',about:'NUVEXA は無料のオフラインデモです。'},
+ru:{tools:'Наши инструменты',search:'Найти инструмент...',open:'Открыть',about:'NUVEXA — бесплатная офлайн-демоверсия.'},
+hi:{tools:'हमारे टूल देखें',search:'टूल खोजें...',open:'टूल खोलें',about:'NUVEXA एक मुफ्त ऑफलाइन डेमो है।'},
+id:{tools:'Jelajahi alat kami',search:'Cari alat...',open:'Buka alat',about:'NUVEXA adalah demo offline gratis.'},
+nl:{tools:'Ontdek onze tools',search:'Zoek een tool...',open:'Tool openen',about:'NUVEXA is een gratis offline demo.'},
+ko:{tools:'도구 둘러보기',search:'도구 검색...',open:'도구 열기',about:'NUVEXA는 무료 오프라인 데모입니다.'}
+};
+function changeLanguage(){
+ const lang=$('languageSelect').value, t=languageCopy[lang]||languageCopy.en;
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ $('tools').textContent=t.tools;$('search').placeholder=t.search;
+ document.querySelectorAll('.tools .card button').forEach(b=>b.textContent=t.open);
+ $('about').textContent=t.about;
+}
+let assistantName='';
+function toggleAssistant(){
+ const box=$('assistantBox');box.classList.toggle('open');
+ if(box.classList.contains('open')) setTimeout(()=>$('assistantInput').focus(),80);
+}
+function assistantReply(q){
+ const s=q.toLowerCase();
+ if(/^(hi|hello|hey|salam|السلام|مرحبا)/.test(s)) return `Hello ${assistantName}! Ask me how to use any NUVEXA tool.`;
+ if(s.includes('calculator')||s.includes('حاسبة')) return 'Open the Calculator card, enter numbers with the buttons, then press = to see the result.';
+ if(s.includes('grade')||s.includes('average')||s.includes('معدل')) return 'Open Grade Calculator. Enter your country (optional), each subject, its grade and coefficient, then press Calculate.';
+ if(s.includes('language')||s.includes('لغة')) return 'Use the language selector in the top header to choose a language. Arabic also switches the page direction.';
+ if(s.includes('offline')||s.includes('internet')||s.includes('انترنت')) return 'This downloaded HTML version works offline. Some live information, such as current exchange rates, must be entered manually.';
+ if(s.includes('age')) return 'Open Age Calculator, choose your birth date, and the result will appear on the page.';
+ if(s.includes('currency')||s.includes('exchange')) return 'Open Currency Converter. Enter the amount and the exchange rate you want to use; this offline version does not fetch live rates.';
+ if(s.includes('password')) return 'Open Password Generator, choose a length, and press Generate. Keep the generated password private.';
+ if(s.includes('tool')||s.includes('app')||s.includes('help')) return 'You can search for a tool in the search box, then tap its Open tool button. Tell me the tool name if you need steps.';
+ return `I can help with using NUVEXA, ${assistantName}. Try asking about the calculator, grades, language settings, offline mode, or another tool.`;
+}
+function sendAssistant(e){
+ e.preventDefault();const input=$('assistantInput'),q=input.value.trim();if(!q)return;
+ const area=$('assistantMessages');
+ const u=document.createElement('div');u.className='user-msg';u.textContent=q;area.appendChild(u);input.value='';
+ const b=document.createElement('div');b.className='bot-msg';
+ if(!assistantName){assistantName=q.slice(0,40);b.textContent=`Nice to meet you, ${assistantName}! You can ask me anything about this app.`;$('assistantStatus').textContent='Chatting with '+assistantName;}
+ else b.textContent=assistantReply(q);
+ area.appendChild(b);area.scrollTop=area.scrollHeight;
+}
+
+</script></body></html>
